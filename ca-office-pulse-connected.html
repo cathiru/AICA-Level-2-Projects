@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CA Office Pulse</title>
+<meta name="claude:search" content="A demo office log and follow-up dashboard for a chartered accountant's office. Add visitor and call entries, keep a client master with KYC fields, track follow-ups and admin review remarks. Colourful cards and tabs, all data invented.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Fraunces:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14233b;--mute:#647087;--line:#b9b19c;--field:#7d8698;--soft:#f4f1e9;--teal:#0f766e;--navy:#0b2a3f;--gold:#e3b35a}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 'Plus Jakarta Sans',system-ui,Segoe UI,sans-serif;color:var(--ink);background:#faf8f3}
+main{max-width:1240px;margin:auto;padding:14px}
+header{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:linear-gradient(115deg,#0b2a3f,#0f4c5c 60%,#0f766e);color:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 10px 26px #0b2a3f30}
+header .mute,header label{color:#cfe3e6}header select{color:var(--ink)}header button{background:#ffffff1a;border-color:#ffffff40;color:#fff}
+.logo{width:52px;height:52px;flex:none;border-radius:14px;background:linear-gradient(135deg,#fbe6b0,#e3a92e)}
+h1{margin:0;font-size:22px;letter-spacing:-.3px}h2{font-size:16px;margin:0 0 10px}.mute{color:var(--mute);font-size:13px}.grow{flex:1}
+.pill{display:inline-block;border-radius:20px;padding:1px 9px;background:#e3f1ef;font-size:12px;font-weight:700;color:#0b5c55;white-space:nowrap}
+.gold{background:var(--gold);color:var(--navy)}.red{background:#fde8ec;color:#a8173c}.amber{background:#fff0d2;color:#855000}.green{background:#ddf4e8;color:#0a6444}
+button,select,input,textarea{font:inherit;color:inherit;border:1.5px solid var(--field);border-radius:10px;padding:7px 11px;background:#fff;max-width:100%}
+fieldset{border:1.5px solid var(--field);border-radius:10px}button{cursor:pointer;font-weight:700;color:var(--teal)}button:hover{filter:brightness(.96)}button.main{background:linear-gradient(90deg,#0f766e,#0b4f6c);color:#fff;border:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.strip{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.date{white-space:nowrap}
+.thought{flex:1 1 300px;display:flex;gap:12px;align-items:center;border-radius:14px;padding:8px 14px;background:linear-gradient(90deg,#fdf3dc,#fffaf0);border:1.5px solid #cfa951;min-width:0}
+.thought small{display:block;font-size:10px;letter-spacing:1.5px;color:#8a6a24;font-weight:800}.thought q{font:italic 600 17px/1.3 Fraunces,Georgia,serif;color:#5b3f0a}.sun{color:#d99a1e;font-size:24px}
+nav{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;overflow-x:auto;margin:12px 0 16px;box-shadow:0 3px 12px #0b2a3f0d}
+nav button{flex:1;white-space:nowrap;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:10px}nav button.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.card{color:var(--ink);text-align:left;border:1.5px solid var(--line);border-top:4px solid var(--c);background:linear-gradient(160deg,#fff 20%,var(--b));border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;min-height:92px;gap:8px;box-shadow:0 5px 16px #0b2a3f12}
+.card b{font-size:34px;font-weight:800;color:var(--c)}.card span{display:block}.card small{color:var(--mute);font-weight:500}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;margin-bottom:14px;min-width:0;box-shadow:0 5px 18px #0b2a3f0d}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;border-bottom:1px solid #cdc6b3;vertical-align:top}th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mute);background:var(--soft)}tr:hover td{background:#f7fbfa}td button{padding:3px 8px;font-size:12px;margin:0 2px 2px 0}
+.tiles{display:flex;flex-wrap:wrap;gap:14px}.tiles .box{flex:1 1 300px}.tiles .box:last-child{flex:2 1 460px}
+.nums{display:flex;flex-wrap:wrap;gap:8px}.num{flex:1 1 78px;border:1.5px solid var(--line);border-bottom:3px solid var(--c);color:var(--ink);padding:8px 6px;text-align:center}.num b{display:block;font-size:24px;color:var(--c)}.num span{font-size:12px;font-weight:500;color:var(--mute)}
+td:first-child{white-space:nowrap}td:last-child{min-width:170px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px}label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;color:var(--mute)}label input,label select,label textarea{font-size:14px;font-weight:400;color:var(--ink);width:100%}.full{grid-column:1/-1}
+.modal{position:fixed;inset:0;background:#0b2a3f99;display:grid;place-items:center;padding:14px;z-index:9}.modal>div{background:#fff;border-radius:18px;border-top:5px solid var(--gold);padding:18px;width:min(640px,100%);max-height:90vh;overflow:auto}
+#docf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:11px}#docf[hidden],label[hidden]{display:none}
+form.srow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.srow input{flex:1 1 220px}
+#entry{display:flex;flex-wrap:wrap;align-items:flex-start}#entry>label{flex:0 1 170px}#entry>.full{flex:1 0 100%}
+#entry>label:has([name=client]){flex-basis:260px}#entry>label:has([name=caller]),#entry>#news{flex-basis:250px}#entry>label:has([name=subject]){flex-basis:240px}
+#entry>label:has([name=type]),#entry>label:has([name=status]){flex-basis:140px}#entry>label:has([name=prefix]),#entry>label:has([name=docs]){flex-basis:100px}#entry>label:has([name=fu]){flex-basis:130px}
+#docf{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}@media(min-width:600px){#docf{grid-template-columns:170px minmax(0,420px)}}
+@media(max-width:599px){#entry>label{flex-grow:1}}
+.err{color:#a8173c;font-weight:700}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+nav{padding:4px;margin:8px 0 10px}nav button{padding:5px 10px}
+.cards{gap:10px;margin-bottom:10px}.card{min-height:58px;padding:7px 12px;border-radius:12px;font-size:13px;line-height:1.3}.card b{font-size:25px}.card small{font-size:11px}.card small .pill{display:inline-block;font-size:10px;padding:0 6px;margin-right:3px}
+.tiles{gap:10px}.tiles .box{padding:7px 10px 9px;margin-bottom:10px;border-radius:12px}.tiles h2{font-size:13px;margin:0 0 5px}.nums{gap:6px}.num{display:flex;align-items:baseline;justify-content:center;gap:6px;padding:3px 6px;flex:1 1 auto;white-space:nowrap}.num b{font-size:17px}
+.find{flex:1 1 320px;padding:10px 14px;font-size:15px}
+button.link{border:1.5px solid var(--line);min-width:64px;text-align:left;padding:3px 10px}
+</style></head><body><main id="app"></main><div id="pop"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Publishable key only: safe in a web page because Row Level Security guards the data. Never put a secret key here.
+const SUPABASE_URL='https://bnyfetmgoakuccklrdum.supabase.co', SUPABASE_KEY='sb_publishable_klJYgP8LVddrTXUNeDatow_CDWALB43';
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10), today=()=>iso(new Date()), day=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const fmt=s=>s?s.slice(0,10).split('-').reverse().join('/'):'—', age=s=>Math.round((new Date(today())-new Date(s))/864e5);
+const PREFIX=['Mr','Mrs','Ms','CA','Dr','M/s'], TYPES=['Visitor','Caller in','Caller out'], STATUS=['Open','In progress','Done'], ENT=['Individual','HUF','Partnership','LLP','Private company','Trust'];
+const USERS={};
+let db={clients:[],log:[],subjects:[],quotes:[]}, IDS={}, sb;
+let me='', tab='Dashboard', flt={who:'all',status:'open',q:'',type:'',card:''};
+const admin=()=>USERS[me]==='Admin';
+const stampText=t=>{const d=new Date(t);return iso(d)+' '+d.toTimeString().slice(0,5)};
+async function must(q){const {data,error}=await q;if(error)throw new Error(error.code==='23505'?'That name or code already exists.':error.message);return data}
+const fail=x=>{const el=$('#pop .err')||$('#app .err');if(el)el.textContent=x.message;else modal(`<h2>Could not complete</h2><p class="err">${esc(x.message)}</p>`)};
+async function load(){
+ const {data:{user}}=await sb.auth.getUser();if(!user)return login();
+ const [p,c,su,q,l]=await Promise.all([must(sb.from('profiles').select('*').order('name')),must(sb.from('clients').select('*').order('code')),must(sb.from('subjects').select('*')),must(sb.from('quotes').select('*').order('id')),must(sb.from('office_log').select('*').order('id'))]);
+ const mine_=p.find(x=>x.id===user.id);
+ if(!mine_){await sb.auth.signOut();return login('This login has no staff profile yet. Ask the admin.')}
+ Object.keys(USERS).forEach(k=>delete USERS[k]);IDS={};const N={};
+ p.forEach(x=>{USERS[x.name]=x.role;IDS[x.name]=x.id;N[x.id]=x.name});me=mine_.name;
+ db={clients:c,subjects:su,quotes:q.map(x=>x.body),log:l.map(r=>({id:r.id,at:stampText(r.created_at),by:N[r.created_by]||'',client:r.client_id,prefix:r.prefix,caller:r.caller,type:r.type,subjectId:r.subject_id,details:r.details,docs:r.docs,docDir:r.doc_dir||'',docDetail:r.doc_detail||'',fu:r.fu,to:N[r.assigned_to]||'',due:r.due||'',status:r.status||'',doneOn:r.done_on||'',doneBy:N[r.done_by]||'',doneNote:r.done_note||'',reviewed:r.reviewed||'',remark:r.remark||'',remarkDone:r.remark_done||''}))};
+ render();
+}
+const patch=(id,v)=>must(sb.from('office_log').update(v).eq('id',id).select().single());
+function login(msg=''){
+ shut();past.length=0;tab='Dashboard';
+ $('#app').innerHTML=`<section class="box" style="max-width:380px;margin:8vh auto"><h2>CA Office Pulse: sign in</h2><form id="login" style="grid-template-columns:1fr"><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><p class="err" role="alert">${esc(msg)}</p><button class="main">Sign in</button></form></section>`;
+}
+const mine=()=>db.log.filter(e=>admin()||e.by===me||e.to===me);
+const open=e=>e.fu&&e.status!=='Done', over=e=>open(e)&&e.due<today();
+const cli=id=>db.clients.find(c=>c.id===+id)||{name:'(new enquiry)'};
+const who=e=>esc(e.prefix+' '+e.caller);
+const subj=e=>(db.subjects.find(x=>x.id===e.subjectId)||{name:''}).name;
+const FILTER={today:e=>e.at.startsWith(today()),my:e=>open(e)&&e.to===me,office:open,unrev:e=>!e.reviewed,remarks:e=>e.remark&&!e.remarkDone};
+const duePill=e=>!e.fu?'—':e.status==='Done'?'<span class="pill green">Done '+fmt(e.doneOn)+'</span>':over(e)?'<span class="pill red">Overdue '+age(e.due)+'d</span>':e.due===today()?'<span class="pill amber">Due today</span>':'<span class="pill">Due '+fmt(e.due)+'</span>';
+function table(rows,review){
+ if(!rows.length)return '<p class="mute">Nothing here.</p>';
+ return '<div class="scroll"><table><tr><th>Date</th><th>Client / caller</th><th>Type and subject</th><th>Assigned</th><th>Follow-up</th><th>Actions</th></tr>'+rows.map(e=>`<tr><td>${fmt(e.at)}<br><span class="mute">${esc(e.at.slice(11))}</span></td><td><b>${esc(cli(e.client).name)}</b><br>${who(e)}</td><td>${esc(e.type)}: ${esc(subj(e))}${e.docs?`<br><span class="pill">Docs ${esc(e.docDir.toLowerCase())}</span> <span class="mute">${esc(e.docDetail)}</span>`:''}${e.remark?`<br><span class="mute">Remark: ${esc(e.remark)}${e.remarkDone?' (completed)':''}</span>`:''}</td><td>${esc(e.to||'—')}</td><td>${duePill(e)}</td><td><button data-a="edit" data-i="${e.id}">Edit</button>${open(e)?`<button data-a="done" data-i="${e.id}">Close</button><button data-a="draft" data-i="${e.id}">Draft reminder</button>`:''}${e.remark&&!e.remarkDone?`<button data-a="rdone" data-i="${e.id}">Complete remark</button>`:''}${review&&admin()?`${e.reviewed?'':`<button data-a="read" data-i="${e.id}">Mark read</button>`}<button data-a="remark" data-i="${e.id}">Add remark</button>`:''}</td></tr>`).join('')+'</table></div>';
+}
+const box=(t,h)=>`<section class="box"><h2>${t}</h2>${h}</section>`;
+const nums=(a,act,keys)=>'<div class="nums">'+a.map(([n,v,c],x)=>`<button class="num" data-a="${act}" data-i="${esc(keys?keys[x]:x)}" title="Show list" style="--c:${c||'#0f766e'}"><b>${v}</b><span>${esc(n)}</span></button>`).join('')+'</div>';
+const AGE=[['Not yet due',e=>e.due>=today(),'#0f766e'],['1–7 days',e=>e.due<today()&&age(e.due)<=7,'#d99a1e'],['8–15 days',e=>age(e.due)>7&&age(e.due)<=15,'#e2702b'],['16–30 days',e=>age(e.due)>15&&age(e.due)<=30,'#c8425f'],['Over 30 days',e=>age(e.due)>30,'#8f1d3f']];
+const staffList=()=>Object.keys(USERS).filter(u=>admin()?USERS[u]==='Staff':u===me);
+function cards(){
+ const L=mine(), t=L.filter(FILTER.today), my=L.filter(FILTER.my), off=L.filter(FILTER.office), n=k=>t.filter(e=>e.type===k).length, mo=my.filter(over).length;
+ const c=(k,col,bg,title,sub,v)=>`<button class="card" data-a="card" data-i="${k}" style="--c:${col};--b:${bg}"><span><span>${title} →</span><small>${sub}</small></span><b>${v}</b></button>`;
+ return '<div class="cards">'+c('today','#3730a3','#eef0ff',"Today's entries",`Visitors ${n('Visitor')} · In ${n('Caller in')} · Out ${n('Caller out')}`,t.length)
+ +c('my','#0f766e','#e3f6f1','My open follow-ups',mo?mo+' overdue':'None overdue',my.length)
+ +(admin()?c('office','#c2570c','#fff1e2','Office open follow-ups',`<span class="pill red">${off.filter(over).length} overdue</span> <span class="pill amber">${off.filter(e=>e.due===today()).length} due today</span>`,off.length):'')
+ +c('unrev','#0369a1','#e6f4fd','Not yet reviewed',admin()?'Review and mark read':'Awaiting admin',L.filter(FILTER.unrev).length)
+ +c('remarks','#a21c5b','#fdeaf3','Remarks pending','with staff, not yet completed',L.filter(FILTER.remarks).length)+'</div>';
+}
+const opts=(a,v,blank)=>(blank!==undefined?`<option value="">${blank}</option>`:'')+a.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('');
+const inp=(l,n,v,type='text',x='')=>`<label>${l}<input name="${n}" type="${type}" value="${esc(v)}" ${x}></label>`;
+const kyc=(c={})=>inp('Client code','code',c.code||'C'+String(db.clients.length+1).padStart(3,'0'))+inp('Client name','name',c.name||'')+`<label>Entity type<select name="entity">${opts(ENT,c.entity)}</select></label>`+inp('PAN (dummy only)','pan',c.pan||'','text','maxlength="10"')+inp('GSTIN (dummy only)','gstin',c.gstin||'','text','maxlength="15"')+inp('Address','address',c.address||'')+inp('Mobile','mobile',c.mobile||'','tel')+inp('Email','email',c.email||'','email')+inp('Contact person','contact',c.contact||'')+`<label>KYC status<select name="kyc">${opts(['Pending','Complete'],c.kyc)}</select></label>`;
+function entryForm(e={}){
+ return `<form id="entry" data-i="${e.id||''}" novalidate><label>Client<select name="client">${'<option value="">Select client</option><option value="new">+ Add new client</option>'+db.clients.map(c=>`<option value="${c.id}"${c.id===e.client?' selected':''}>${esc(c.name)}</option>`).join('')}</select></label><label>Prefix<select name="prefix">${opts(PREFIX,e.prefix)}</select></label>${inp('Caller / visitor name','caller',e.caller||'')}<label>Type<select name="type">${opts(TYPES,e.type)}</select></label><fieldset class="full" id="newc" hidden disabled><legend>New client (saved to client master)</legend><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">${kyc()}</div></fieldset><label>Subject<select name="subject"><option value="">Select subject</option><option value="new">+ Add new subject</option>${db.subjects.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<option value="${x.id}"${x.id===e.subjectId?' selected':''}>${esc(x.name)}</option>`).join('')}</select>${admin()&&!e.id?'<button type="button" data-a="subjects">Edit subject list</button>':''}</label><label id="news" hidden>New subject<input name="newsubject" maxlength="80"></label><label>Documents<select name="docs">${opts(['No','Yes'],e.docs?'Yes':'No')}</select></label><div id="docf" class="full"${e.docs?'':' hidden'}><label>Inward or outward<select name="docdir">${opts(['Inward','Outward'],e.docDir,'Select')}</select></label><label>Document details<input name="docdetail" value="${esc(e.docDetail||'')}"></label></div><label>Follow-up needed<select name="fu">${opts(['No','Yes'],e.fu?'Yes':'No')}</select></label><label>Assigned to<select name="to">${opts(Object.keys(USERS),e.to,'—')}</select></label>${inp('Due date','due',e.due||'','date')}<label>Status<select name="status">${opts(STATUS,e.status||'Open')}</select></label><label class="full">Details<textarea name="details" rows="1">${esc(e.details||'')}</textarea></label><div class="full"><p class="err" role="alert"></p><button class="main">Save entry</button>${e.id?'':' <button type="button" data-a="cancel">Cancel</button>'}</div></form>`;
+}
+function view(){
+ const L=mine().slice().sort((a,b)=>b.at.localeCompare(a.at));
+ if(tab==='Dashboard'){
+  const o=L.filter(open).sort((a,b)=>a.due.localeCompare(b.due));
+  return cards()+`<div class="tiles">${box('Pending by staff',nums(staffList().map(u=>[u,o.filter(e=>e.to===u).length]),'staff',staffList()))}${box('Ageing of open follow-ups',nums(AGE.map(([n,f,c])=>[n,o.filter(f).length,c]),'age'))}</div>`+box('Follow-ups needing attention',table(o.slice(0,10))+(o.length>10?`<p><button data-tab="Follow-ups">View all ${o.length} →</button></p>`:''));
+ }
+ if(tab==='New Entry')return box('New entry',entryForm());
+ if(tab==='Subjects'&&admin()){const row=(x,n)=>`<form class="srow" id="sform" data-i="${x.id||''}" novalidate><input name="sname" aria-label="Subject name" maxlength="80" value="${esc(x.name||'')}" placeholder="New subject"><span class="mute">${n}</span><button>${x.id?'Save':'Add'}</button><span class="err"></span></form>`;return box('Subject list',row({},'')+db.subjects.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(x=>row(x,db.log.filter(e=>e.subjectId===x.id).length+' records')).join(''))}
+ if(tab==='Follow-ups'){
+  const r=L.filter(e=>e.fu&&(flt.who==='all'||e.to===me)&&(flt.status==='all'||(flt.status==='open'?open(e):flt.status==='over'?over(e):e.status==='Done'))).sort((a,b)=>a.due.localeCompare(b.due));
+  const s=(n,a)=>`<select data-f="${n}" aria-label="${n}">${a.map(([v,l])=>`<option value="${v}"${flt[n]===v?' selected':''}>${l}</option>`).join('')}</select>`;
+  return box(`Follow-ups (${r.length})`,`<div class="row">${s('who',[['all','Everyone'],['me','Assigned to me']])}${s('status',[['open','Open'],['over','Overdue'],['done','Done'],['all','All']])}<button data-a="csv">Export CSV</button></div>${table(r)}`);
+ }
+ if(tab==='Search')return box('Search',`<div class="row"><input class="find" data-f="q" placeholder="Client, caller or subject" aria-label="Search" value="${esc(flt.q)}"><select data-f="type" aria-label="Type">${opts(TYPES,flt.type,'All types')}</select></div><div id="res">${results()}</div>`);
+ if(tab==='Team')return box('Team','<div class="scroll"><table><tr><th>Name</th><th>Role</th><th>Open</th><th>Overdue</th><th>Closed</th></tr>'+Object.entries(USERS).filter(([u])=>admin()||u===me).map(([u,r])=>{const a=db.log.filter(e=>e.to===u);const k=(kind,label)=>`<button class="link" data-a="team" data-i="${u}|${kind}" title="Show list">${label} ›</button>`;return `<tr><td>${k('all',u)}</td><td>${r}</td><td>${k('open',a.filter(open).length)}</td><td>${k('over',a.filter(over).length)}</td><td>${k('done',a.filter(e=>e.status==='Done').length)}</td></tr>`}).join('')+'</table></div>');
+ if(tab==='Review')return box('Remarks pending with staff',table(L.filter(FILTER.remarks),true))+(admin()?box('Not yet reviewed',table(L.filter(FILTER.unrev),true)):'');
+ if(tab==='Clients')return box(`Client master (${db.clients.length})`,`<div class="row"><button class="main" data-a="client" data-i="">+ Add client</button></div><div class="scroll"><table><tr><th>Code</th><th>Client</th><th>Entity</th><th>PAN</th><th>Contact</th><th>KYC</th><th></th></tr>${db.clients.map(c=>`<tr><td>${esc(c.code)}</td><td><b>${esc(c.name)}</b></td><td>${esc(c.entity)}</td><td>${esc(c.pan)}</td><td>${esc(c.contact)}<br><span class="mute">${esc(c.email)}</span></td><td><span class="pill ${c.kyc==='Complete'?'green':'amber'}">${esc(c.kyc)}</span></td><td>${admin()?`<button data-a="client" data-i="${c.id}">Edit</button>`:''}</td></tr>`).join('')}</table></div>`);
+ if(flt.card==='team'){const [label,f]={all:['All assigned to',e=>e.fu],open:['Open with',open],over:['Overdue with',over],done:['Closed by assignee',e=>e.status==='Done']}[flt.kind];const r=L.filter(e=>e.to===flt.staff&&f(e));return box(`${label} ${esc(flt.staff)} (${r.length})`,table(r))}
+ if(flt.card==='staff')return box('Pending with '+esc(flt.staff),table(L.filter(e=>open(e)&&e.to===flt.staff).sort((a,b)=>a.due.localeCompare(b.due))));
+ if(flt.card==='age')return box('Open follow-ups: '+AGE[flt.age][0],table(L.filter(e=>open(e)&&AGE[flt.age][1](e)).sort((a,b)=>a.due.localeCompare(b.due))));
+ return box({today:"Today's entries",my:'My open follow-ups',office:'Office open follow-ups',unrev:'Not yet reviewed',remarks:'Remarks pending'}[flt.card],table(L.filter(FILTER[flt.card]),true));
+}
+function results(){const q=flt.q.toLowerCase();const r=mine().filter(e=>(!flt.type||e.type===flt.type)&&(cli(e.client).name+' '+e.caller+' '+subj(e)+' '+(e.docDetail||'')).toLowerCase().includes(q));return `<p class="mute">${r.length} entries</p>`+table(r.slice(-50).reverse())}
+function render(){
+ if(!me)return;
+ $('#app').innerHTML=`<header><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="CA Office Pulse logo"><path d="M15 42V6h13a10.5 10.5 0 0 1 0 21H15" fill="none" stroke="#0b2a3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 36h17l3-7 5 13 4-9 2 3h11" fill="none" stroke="#f6d58e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M3 36h17l3-7 5 13 4-9 2 3h11" fill="none" stroke="#b3123f" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h1>CA Office Pulse</h1><span class="mute">Office Log & Follow-ups</span> <span class="pill">Demo data</span></div><span class="grow"></span><span>${esc(me)}</span><span class="pill gold">${USERS[me].toUpperCase()}</span><button data-a="logout">Log out</button></header><div class="strip">${past.length?'<button data-a="back">← Back</button>':''}<span class="date">Today is <b>${fmt(today())}</b></span><div class="thought"><span class="sun">✦</span><div class="grow"><small>THOUGHT FOR THE DAY</small><q>${esc(db.quotes[new Date().getDate()%db.quotes.length]||'')}</q></div>${admin()?'<button data-a="quotes">✎ Quotes</button>':''}</div><span class="mute">Updated ${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span><button data-a="refresh">Refresh</button></div><nav>${['Dashboard','New Entry','Follow-ups','Search','Team','Review','Clients'].map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${t}</button>`).join('')}</nav>${view()}`;
+}
+const modal=h=>$('#pop').innerHTML=`<div class="modal"><div>${h}<p><button data-a="close">Cancel</button></p></div></div>`, shut=()=>$('#pop').innerHTML='';
+const ask=(title,label,val,ok)=>{modal(`<h2>${title}</h2><label>${label}<textarea id="ans" rows="5">${esc(val)}</textarea></label><p class="err"></p><button class="main" data-a="ok">Save</button>`);onOk=ok};
+let onOk=null;
+const past=[];
+function go(t,extra={}){if(t===tab&&Object.entries(extra).every(([k,v])=>flt[k]===v))return;past.push({tab,flt:{...flt}});tab=t;Object.assign(flt,extra);render();scrollTo(0,0)}
+function back(){const p=past.pop();if(!p)return;tab=p.tab;flt=p.flt;render()}
+document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;ev.preventDefault();if($('#pop').innerHTML)shut();else back()});
+
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.tab)return go(b.dataset.tab);
+ const a=b.dataset.a,i=b.dataset.i,e=db.log.find(x=>x.id===+i);if(!a)return;
+ const done=()=>{shut();load().catch(fail)}, run=p=>p.then(done,fail);
+ if(a==='close')shut();
+ else if(a==='refresh')load().catch(fail);
+ else if(a==='logout')sb.auth.signOut().then(()=>{me='';db={clients:[],log:[],subjects:[],quotes:[]};login()});
+  else if(a==='card')go('Card',{card:i});
+ else if(a==='team'){const [u,kind]=i.split('|');go('Card',{card:'team',staff:u,kind})}
+ else if(a==='staff')go('Card',{card:'staff',staff:i});
+ else if(a==='age')go('Card',{card:'age',age:+i});
+ else if(a==='back'||a==='cancel')back();
+ else if(a==='edit'){modal('<h2>Edit entry</h2>'+entryForm(e))}
+ else if(a==='read')run(patch(e.id,{reviewed:today()}));
+ else if(a==='rdone')run(patch(e.id,{remark_done:today()}));
+ else if(a==='remark')ask('Remark to staff','What should they do?','',v=>run(patch(e.id,{remark:v,remark_done:null,reviewed:today()})));
+ else if(a==='done')ask('Close follow-up','Done note','',v=>run(patch(e.id,{status:'Done',done_note:v})));
+ else if(a==='draft'){const t=`Dear ${e.prefix} ${e.caller},\n\nThis is a gentle reminder about "${subj(e)}" for ${cli(e.client).name}, due on ${fmt(e.due)}. Kindly share the pending details at your convenience.\n\nRegards,\n${me}`;modal(`<h2>Reminder draft</h2><p class="mute">Template draft. Review before sending; nothing is sent from here.</p><textarea id="ans" rows="8" style="width:100%">${esc(t)}</textarea><p><button class="main" data-a="copy">Copy text</button> <span id="msg" class="mute"></span></p>`)}
+ else if(a==='copy'){navigator.clipboard.writeText($('#ans').value).then(()=>$('#msg').textContent='Copied',()=>{$('#ans').select();$('#msg').textContent='Press Ctrl+C to copy'})}
+ else if(a==='subjects')go('Subjects');
+ else if(a==='quotes')ask('Thought for the day','One quote per line',db.quotes.join('\n'),v=>run((async()=>{const rows=v.split('\n').map(x=>x.trim()).filter(Boolean).map(body=>({body}));const old=await must(sb.from('quotes').select('id'));await must(sb.from('quotes').insert(rows));if(old.length)await must(sb.from('quotes').delete().in('id',old.map(x=>x.id)))})()));
+ else if(a==='ok'){const v=$('#ans').value.trim();if(!v){$('#pop .err').textContent='Please enter some text.';return}onOk(v)}
+ else if(a==='client'){const c=db.clients.find(x=>x.id===+i);modal(`<h2>${c?'Edit':'New'} client</h2><form id="cform" data-i="${i}" novalidate>${kyc(c||{})}<div class="full"><p class="err"></p><button class="main">Save client</button></div></form>`)}
+ else if(a==='csv'){
+  const cell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+  const text=[['Date','Client','Prefix','Caller','Type','Subject','Documents','Document details','Assigned','Due','Status']].concat(mine().map(x=>[x.at,cli(x.client).name,x.prefix,x.caller,x.type,subj(x),x.docs?x.docDir:'No',x.docDetail,x.to,x.due,x.status])).map(r=>r.map(cell).join(',')).join('\r\n');
+  if(window.self===window.top){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv'}));l.download='office-log.csv';l.click()}
+  else modal(`<h2>CSV export</h2><p class="mute">Copy and paste into a .csv file.</p><textarea id="ans" rows="10" style="width:100%">${esc(text)}</textarea><p><button class="main" data-a="copy">Copy</button> <span id="msg" class="mute"></span></p>`);
+ }
+});
+function readClient(f,id){
+ const d=Object.fromEntries(['code','name','entity','pan','gstin','address','mobile','email','contact','kyc'].map(k=>[k,f.elements[k].value.trim()]));
+ if(!d.code||!d.name)return 'Client code and name are required.';
+ if(db.clients.some(c=>c.id!==id&&(c.code===d.code||c.name.toLowerCase()===d.name.toLowerCase())))return 'This client code or name already exists.';
+ return d;
+}
+const same=n=>db.subjects.find(x=>x.name.toLowerCase()===n.toLowerCase());
+async function addSubject(n){return same(n)||must(sb.from('subjects').insert({name:n}).select().single())}
+document.addEventListener('submit',async ev=>{
+ ev.preventDefault();const f=ev.target,err=f.querySelector('.err'),id=+f.dataset.i||0,btn=f.querySelector('button:not([type=button])');
+ if(btn.disabled)return;btn.disabled=true;
+ try{
+ if(f.id==='login'){const {error}=await sb.auth.signInWithPassword({email:f.elements.email.value.trim(),password:f.elements.password.value});if(error)return err.textContent=error.message;return await load()}
+ if(f.id==='sform'){const n=f.elements.sname.value.trim();if(!admin())return;if(!n)return err.textContent='Enter a subject name.';const d=same(n);if(d&&d.id!==id)return err.textContent='This subject already exists.';if(id)await must(sb.from('subjects').update({name:n}).eq('id',id).select().single());else await addSubject(n);return await load()}
+ if(f.id==='cform'){const d=readClient(f,id);if(typeof d==='string')return err.textContent=d;await must(id?sb.from('clients').update(d).eq('id',id).select().single():sb.from('clients').insert(d));shut();return await load()}
+ const v=n=>f.querySelector(`[name="${n}"]`).value.trim(), fu=f.elements.fu.value==='Yes';
+ let client=f.elements.client.value;
+ if(!client)return err.textContent='Select a client or add a new one.';
+ if(!f.elements.caller.value.trim())return err.textContent='Caller or visitor name is required.';
+ let subject=v('subject');const newName=v('newsubject'),docs=v('docs')==='Yes';
+ if(!subject||(subject==='new'&&!newName))return err.textContent='Select a subject or add a new one.';
+ if(docs&&(!v('docdir')||!v('docdetail')))return err.textContent='Choose inward or outward and enter the document details.';
+ if(fu&&(!v('to')||!v('due')))return err.textContent='A follow-up needs an assignee and a due date.';
+ let nc=null;
+ if(client==='new'){const box=f.querySelector('#newc');const d=readClient({elements:Object.fromEntries([...box.querySelectorAll('[name]')].map(x=>[x.name,x]))},0);if(typeof d==='string')return err.textContent=d;nc=await must(sb.from('clients').insert(d).select().single());db.clients.push(nc);client=nc.id;f.elements.client.add(new Option(nc.name,nc.id,true,true));box.hidden=box.disabled=true}
+ if(subject==='new')subject=(await addSubject(newName)).id;
+ const row={client_id:+client,prefix:v('prefix'),caller:f.elements.caller.value.trim(),type:v('type'),subject_id:+subject,details:v('details'),docs,doc_dir:docs?v('docdir'):null,doc_detail:docs?v('docdetail'):null,fu,assigned_to:fu?IDS[v('to')]:null,due:fu?v('due'):null,status:fu?v('status'):null};
+ await (id?patch(id,row):must(sb.from('office_log').insert({...row,created_by:IDS[me]})));
+ shut();if(!id){past.push({tab,flt:{...flt}});tab='Dashboard'}await load();
+ }catch(x){err.textContent=x.message}finally{btn.disabled=false}
+});
+document.addEventListener('change',ev=>{
+ const t=ev.target;
+ if(t.name==='client'){const n=t.form.querySelector('#newc');n.hidden=n.disabled=t.value!=='new'}
+ else if(t.name==='subject'){const n=t.form.querySelector('#news');n.hidden=t.value!=='new';if(n.hidden)n.querySelector('input').value=''}
+ else if(t.name==='docs')t.form.querySelector('#docf').hidden=t.value!=='Yes';
+ else if(t.dataset.f){flt[t.dataset.f]=t.value;tab==='Search'?$('#res').innerHTML=results():render()}
+});
+document.addEventListener('input',ev=>{if(ev.target.dataset.f==='q'){flt.q=ev.target.value;$('#res').innerHTML=results()}});
+if(window.supabase){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);login();load().catch(x=>login(x.message))}
+else $('#app').innerHTML='<p class="err">Could not load the Supabase library. Check your internet connection.</p>';
+</script></body></html>
